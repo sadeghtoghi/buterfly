@@ -1,0 +1,59 @@
+name: Build Offline Quest 2 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies and build web app
+        run: |
+          npm install
+          npm run build
+
+      - name: Bundle built dist assets and icon into Android app
+        run: |
+          mkdir -p android-quest/app/src/main/assets/www
+          cp -r dist/* android-quest/app/src/main/assets/www/
+          mkdir -p android-quest/app/src/main/res/mipmap-xxxhdpi
+          cp public/pwa-512x512.png android-quest/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK Platform 34
+        run: |
+          (yes || true) | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Offline Debug APK
+        working-directory: android-quest
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload Quest 2 APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ButterflySanctuaryVR-Quest2-Offline-APK
+          path: android-quest/app/build/outputs/apk/debug/app-debug.apk
