@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: #0d1915;
+    color: #f4f1ea;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", "Vazirmatn", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Canyon Sentinel VR — دیده‌بان دره (Meta Quest 2)",
+  "description": "بازی اکشن واقعیت مجازی سه‌بعدی با محیط واقع‌گرایانه دره کوهستانی و پشتیبانی کامل از کنترلرهای حرکتی Meta Quest 2 (WebXR).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
